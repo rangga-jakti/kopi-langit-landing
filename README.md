@@ -1,66 +1,71 @@
-# ☕ Kopi Langit — Landing Page
+# Kopi Langit - Landing Page
 
-Landing page komersial premium untuk kedai kopi **Kopi Langit** di Bandung. Dibangun dengan performa tinggi, desain elegan, dan optimasi konversi.
+Landing page untuk kedai kopi Kopi Langit di Bandung, dibangun dengan Next.js
+App Router, TypeScript, dan Tailwind CSS. Output berupa static export yang
+bisa dihosting di Vercel atau hosting statis lain.
 
----
+Live demo: https://kopi-langit-landing-v2.vercel.app
 
-## 🌐 Live Demo
+## Fitur
 
-**URL:** [https://kopi-langit-landing-v2.vercel.app](https://kopi-langit-landing-v2.vercel.app)
+- Desain dark coffee dengan palet coklat gelap dan cream
+- Menu 12 item dalam 3 kategori, data terpusat di `src/lib/menu.ts`
+- Tombol WhatsApp melayang untuk reservasi
+- Section masalah, solusi, social proof, lokasi, CTA, dan FAQ
+- Animasi Framer Motion dan ikon Lucide
+- Responsif, mobile-first
 
----
+## Tech Stack
 
-## ✨ Fitur
+- Next.js 14 (App Router, static export)
+- TypeScript
+- Tailwind CSS 3
+- Framer Motion
+- Lucide React
 
-| Fitur | Deskripsi |
-|-------|-----------|
-| 🎨 **Desain Premium** | Dark coffee aesthetic dengan palet coklat gelap + cream |
-| 📱 **Responsive** | Mobile-first, optimal di semua device |
-| ⚡ **Performa** | Static export, Core Web Vitals optimized |
-| 🎯 **CRO** | CTA kuat, trust signals, social proof |
-| 🔗 **WhatsApp** | Floating button + reservasi langsung |
-| 🗺️ **Lokasi** | Info lengkap + jam operasional |
+## Menjalankan
 
----
-
-## 🛠️ Tech Stack
-
-- **Framework:** [Next.js 14](https://nextjs.org/) (App Router, Static Export)
-- **Language:** [TypeScript](https://www.typescriptlang.org/)
-- **Styling:** [Tailwind CSS](https://tailwindcss.com/) + CSS Variables
-- **Animation:** [Framer Motion](https://www.framer.com/motion/)
-- **Icons:** [Lucide React](https://lucide.dev/)
-- **Fonts:** Playfair Display (heading) + Lora (body)
-- **Hosting:** [Vercel](https://vercel.com)
-
----
-
-## 🚀 Cara Menjalankan
-
-### Prasyarat
-- [Node.js](https://nodejs.org/) (versi LTS)
-- [npm](https://www.npmjs.com/) (sudah include dengan Node.js)
-
-### Install & Build
-
-```powershell
-# 1. Masuk ke folder project
-cd "D:\Projects\Landing Page"
-
-# 2. Install dependencies
+```bash
 npm install
+npm run dev
+```
 
-# 3. Build untuk production
+Buka http://localhost:3000. Untuk build production:
+
+```bash
 npm run build
+```
 
-# 4. Output ada di folder out/
+Hasil static export ada di folder `out/`.
 
-## 📄 License
+## Environment Variables
 
-© 2024 Kopi Langit Bandung. All Rights Reserved.
+Lihat `.env.example` untuk variabel yang dipakai, antara lain
+`NEXT_PUBLIC_WHATSAPP_NUMBER` dan `NEXT_PUBLIC_GOOGLE_MAPS_URL`.
 
-Project ini dibuat secara eksklusif untuk Kopi Langit.
-Dilarang menyalin, memodifikasi, atau mendistribusikan tanpa izin.
+## Tes dan Build
 
-Developer: Mirangga Jakti
-Email: miranggajakti@gmail.com
+```bash
+npm test
+npx tsc --noEmit
+npm run build
+```
+
+Tes memakai `node:test` bawaan Node.js dan memeriksa struktur serta format
+harga data menu di `src/lib/menu.ts`. CI di `.github/workflows/ci.yml`
+menjalankan tes, pemeriksaan TypeScript, dan build pada setiap push dan pull
+request.
+
+## Struktur
+
+- `src/app/` - layout dan halaman utama
+- `src/components/sections/` - Hero, Problem, Solution, Menu, SocialProof,
+  Location, CTA, FAQ, Footer
+- `src/components/shared/` - Navbar dan WhatsAppButton
+- `src/components/ui/` - badge, button, card
+- `src/lib/` - data menu dan utilitas class name
+- `tests/` - tes data menu
+
+## License
+
+MIT. Lihat file [LICENSE](LICENSE).
